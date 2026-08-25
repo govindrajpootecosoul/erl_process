@@ -231,14 +231,6 @@ export const WALMART_SCINTILLA_SALES_COLUMNS = [
   'ecosoul_sku',
   'year',
   'month',
-  'unnamed_12',
-  'unnamed_13',
-  'unnamed_14',
-  'unnamed_15',
-  'walmart_calendar_year_1',
-  'walmart_calendar_year_2',
-  'walmart_calendar_year_3',
-  'item_number',
 ];
 
 export const WALMART_SCINTILLA_SKU_COLUMNS = [
@@ -283,7 +275,6 @@ export const WALMART_SCINTILLA_STORE_SALES_COLUMNS = [
   'ecosoul_sku',
   'year',
   'month',
-  'walmart_calendar_quarter',
   'item_number',
 ];
 export function validateColumns(fileColumns: string[], requiredColumns: readonly string[]) {

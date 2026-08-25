@@ -16,13 +16,39 @@ dotenv.config();
 const azureConnectionString = process.env.AZURE_CONNECTION_STRING ?? '';
 const containerName = process.env.AZURE_CONTAINER_NAME ?? '';
 const INSERT_BATCH_SIZE = 2000;
+const PARQUET_ROW_CHUNK = 50_000;
 
 if (!azureConnectionString || !containerName) {
   throw new Error('Please define AZURE_CONNECTION_STRING and AZURE_CONTAINER_NAME in .env file');
 }
 
+type FileFormat = 'csv' | 'parquet';
+
+function getFileFormat(blobName: string): FileFormat {
+  const lower = blobName.toLowerCase();
+  if (lower.endsWith('.parquet')) return 'parquet';
+  if (lower.endsWith('.csv')) return 'csv';
+  throw new Error(`Unsupported blob format for ${blobName} (expected .csv or .parquet)`);
+}
+
 function getFileLabel(blobName: string): string {
-  return blobName.split('/').pop()!.replace(/\.csv$/, '');
+  return blobName.split('/').pop()!.replace(/\.(csv|parquet)$/i, '');
+}
+
+/** Coerce parquet cell values to strings so Mongo docs match prior CSV ETL. */
+function cellToString(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'bigint' || typeof value === 'boolean') {
+    return String(value);
+  }
+  if (value instanceof Date) {
+    const y = value.getUTCFullYear();
+    const m = String(value.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(value.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  return String(value);
 }
 
 type PreparedFile = {
@@ -31,19 +57,78 @@ type PreparedFile = {
   records: Record<string, string>[];
 };
 
+/** Bypass TS CommonJS rewrite of `import()` → `require()` for ESM-only packages. */
+function importEsm<T>(specifier: string): Promise<T> {
+  return new Function('specifier', 'return import(specifier)')(specifier) as Promise<T>;
+}
+
 /** Download full blob to disk first — avoids Azure stream abort on large/slow parses. */
 async function downloadBlobToTemp(
   containerClient: ContainerClient,
   blobName: string,
-  fileLabel: string
+  fileLabel: string,
+  format: FileFormat
 ): Promise<string> {
   const blobClient = containerClient.getBlobClient(blobName);
-  const tmpPath = path.join(os.tmpdir(), `etl-${fileLabel}-${Date.now()}.csv`);
+  const ext = format === 'parquet' ? 'parquet' : 'csv';
+  const tmpPath = path.join(os.tmpdir(), `etl-${fileLabel}-${Date.now()}.${ext}`);
   log.info(`Downloading ${fileLabel} to temp file…`);
   await blobClient.downloadToFile(tmpPath);
   const stat = await fs.stat(tmpPath);
   log.info(`Downloaded ${fileLabel}: ${(stat.size / (1024 * 1024)).toFixed(1)} MiB`);
   return tmpPath;
+}
+
+async function* iterateCsvRows(tmpPath: string): AsyncGenerator<Record<string, string>> {
+  const parser = createReadStream(tmpPath).pipe(
+    parse({ columns: true, skip_empty_lines: true, trim: true, bom: true })
+  );
+  for await (const record of parser) {
+    yield record as Record<string, string>;
+  }
+}
+
+/** Read parquet in row chunks to avoid holding the full decoded table in memory. */
+async function* iterateParquetRows(tmpPath: string): AsyncGenerator<Record<string, string>> {
+  const hy = await importEsm<{
+    parquetReadObjects: (opts: {
+      file: ArrayBuffer;
+      compressors?: unknown;
+      rowStart?: number;
+      rowEnd?: number;
+    }) => Promise<Record<string, unknown>[]>;
+    parquetMetadataAsync: (file: ArrayBuffer) => Promise<{ num_rows: number | bigint }>;
+  }>('hyparquet');
+  const { compressors } = await importEsm<{ compressors: unknown }>('hyparquet-compressors');
+
+  log.info('Reading parquet rows…');
+  const nodeBuffer = await fs.readFile(tmpPath);
+  const file = nodeBuffer.buffer.slice(
+    nodeBuffer.byteOffset,
+    nodeBuffer.byteOffset + nodeBuffer.byteLength
+  );
+
+  const metadata = await hy.parquetMetadataAsync(file);
+  const numRows = Number(metadata.num_rows);
+  let yielded = 0;
+
+  for (let start = 0; start < numRows; start += PARQUET_ROW_CHUNK) {
+    const end = Math.min(start + PARQUET_ROW_CHUNK, numRows);
+    const rows = await hy.parquetReadObjects({ file, compressors, rowStart: start, rowEnd: end });
+
+    for (const row of rows) {
+      yielded++;
+      const asStrings: Record<string, string> = {};
+      for (const key of Object.keys(row)) {
+        asStrings[key] = cellToString(row[key]);
+      }
+      yield asStrings;
+    }
+
+    if (yielded % 100_000 === 0 || end === numRows) {
+      log.info(`Parsed parquet: ${yielded.toLocaleString()} / ${numRows.toLocaleString()} rows…`);
+    }
+  }
 }
 
 async function validateAndPrepareFile(
@@ -52,6 +137,7 @@ async function validateAndPrepareFile(
 ): Promise<{ result: ProcessResult; prepared?: PreparedFile }> {
   const { blobName, collectionName, requiredColumns } = config;
   const fileLabel = getFileLabel(blobName);
+  const format = getFileFormat(blobName);
   log.processing(`${fileLabel} (validate)`, collectionName);
 
   let tmpPath: string | undefined;
@@ -64,11 +150,10 @@ async function validateAndPrepareFile(
       return { result: 'skipped' };
     }
 
-    tmpPath = await downloadBlobToTemp(containerClient, blobName, fileLabel);
+    tmpPath = await downloadBlobToTemp(containerClient, blobName, fileLabel, format);
 
-    const parser = createReadStream(tmpPath).pipe(
-      parse({ columns: true, skip_empty_lines: true, trim: true, bom: true })
-    );
+    const rowIterator =
+      format === 'parquet' ? iterateParquetRows(tmpPath) : iterateCsvRows(tmpPath);
 
     const requiredSet = new Set(requiredColumns);
     const records: Record<string, string>[] = [];
@@ -78,7 +163,7 @@ async function validateAndPrepareFile(
     const duplicateSamples: string[] = [];
     let rowNumber = 0;
 
-    for await (const record of parser) {
+    for await (const record of rowIterator) {
       rowNumber++;
       if (!headersValidated) {
         const validation = validateColumns(Object.keys(record), requiredColumns);
@@ -105,7 +190,6 @@ async function validateAndPrepareFile(
         }
       }
 
-      // Date validation (allow empty values)
       for (const dc of config.dateColumns) {
         const val = cleanRecord[dc.name];
         const res = validateDateValue(val, dc.formats);
@@ -118,7 +202,6 @@ async function validateAndPrepareFile(
         }
       }
 
-      // Duplicate detection (exact duplicate row)
       const fp = makeRowFingerprint(cleanRecord, requiredColumns);
       const firstSeen = seenRows.get(fp);
       if (firstSeen !== undefined) {
@@ -136,7 +219,7 @@ async function validateAndPrepareFile(
 
       records.push(cleanRecord);
 
-      if (rowNumber % 100_000 === 0) {
+      if (format === 'csv' && rowNumber % 100_000 === 0) {
         log.info(`Parsed ${fileLabel}: ${rowNumber.toLocaleString()} rows…`);
       }
     }
@@ -197,7 +280,6 @@ async function uploadAtomic(db: Db, prepared: PreparedFile): Promise<ProcessResu
       }
     }
 
-    // Atomic replace: rename temp -> target and drop old target
     await tmp.rename(collectionName, { dropTarget: true });
     log.success(collectionName, records.length);
     return 'success';
@@ -230,22 +312,16 @@ async function start(): Promise<void> {
   try {
     const db = await connectToDatabase();
 
-    // Phase 1: validate all files first (no DB changes)
-    const preparedFiles: PreparedFile[] = [];
+    // Validate + upload one file at a time (keeps memory down for large parquet like store_sales)
     for (const config of etlConfigs) {
       const r = await validateAndPrepareFile(config, containerClient);
       validation[r.result]++;
-      if (r.prepared) preparedFiles.push(r.prepared);
-    }
+      if (!r.prepared) continue;
 
-    // Phase 2: upload only validated files, one-by-one, atomically
-    if (preparedFiles.length > 0) {
-      log.start(`Uploading ${preparedFiles.length} validated file(s)`);
-    }
-
-    for (const prepared of preparedFiles) {
-      const r = await uploadAtomic(db, prepared);
-      upload[r]++;
+      const u = await uploadAtomic(db, r.prepared);
+      upload[u]++;
+      // Drop references so GC can reclaim large row arrays before the next file
+      r.prepared.records.length = 0;
     }
 
     log.summary('✅ Validation Summary', validation.success, validation.failed, validation.skipped);

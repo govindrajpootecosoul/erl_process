@@ -77,14 +77,15 @@ export const etlConfigs: EtlConfig[] = [
       { name: 'year_month_po', formats: ['YYYY-M', 'YYYY-MM'] },
     ],
   },
+  // Walmart Scintilla only — CSV converted to Parquet (other retailers stay CSV)
   {
-    blobName: 'sanity_data/retail/walmart_scintilla_inventory.csv',
+    blobName: 'sanity_data/retail/walmart_scintilla_inventory.parquet',
     collectionName: 'walmart_scintilla_inventory',
     requiredColumns: WALMART_SCINTILLA_INVENTORY_COLUMNS,
     dateColumns: [{ name: 'report_date', formats: ['YYYY-MM-DD', 'M/D/YYYY', 'MM/DD/YYYY'] }],
   },
   {
-    blobName: 'sanity_data/retail/walmart_scintilla_order_forecast.csv',
+    blobName: 'sanity_data/retail/walmart_scintilla_order_forecast.parquet',
     collectionName: 'walmart_scintilla_order_forecast',
     requiredColumns: WALMART_SCINTILLA_ORDER_FORECAST_COLUMNS,
     dateColumns: [
@@ -94,19 +95,19 @@ export const etlConfigs: EtlConfig[] = [
     ],
   },
   {
-    blobName: 'sanity_data/retail/walmart_scintilla_sales.csv',
+    blobName: 'sanity_data/retail/walmart_scintilla_sales.parquet',
     collectionName: 'walmart_scintilla_sales',
     requiredColumns: WALMART_SCINTILLA_SALES_COLUMNS,
     dateColumns: [{ name: 'business_date', formats: ['YYYY-MM-DD', 'M/D/YYYY', 'MM/DD/YYYY'] }],
   },
   {
-    blobName: 'sanity_data/retail/walmart_scintilla_sku.csv',
+    blobName: 'sanity_data/retail/walmart_scintilla_sku.parquet',
     collectionName: 'walmart_scintilla_sku',
     requiredColumns: WALMART_SCINTILLA_SKU_COLUMNS,
     dateColumns: [],
   },
   {
-    blobName: 'sanity_data/retail/walmart_scintilla_store_sales.csv',
+    blobName: 'sanity_data/retail/walmart_scintilla_store_sales.parquet',
     collectionName: 'walmart_scintilla_store_sales',
     requiredColumns: WALMART_SCINTILLA_STORE_SALES_COLUMNS,
     dateColumns: [{ name: 'business_date', formats: ['YYYY-MM-DD', 'M/D/YYYY', 'MM/DD/YYYY'] }],

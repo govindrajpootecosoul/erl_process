@@ -14,14 +14,14 @@ export const PATTEX_BUYBOX_COLUMNS = [
   'asin',
   'brand',
   'product_sub_category',
-  'vendor_confirmation_%',
+  'vendor_confirmation_pct',
   'po_received_amount',
   'po_received_units',
   'open_pos',
   'receive_fill_rate',
-  'overall_vendor_lead_time_(days)',
-  'aged_90+_days_sellable_inventory',
-  'aged_90+_days_sellable_units',
+  'overall_vendor_lead_time_days',
+  'aged_90_plus_days_sellable_inventory',
+  'aged_90_plus_days_sellable_units',
   'sellable_inventory_amount',
   'available_inventory',
   'unsellable_on_hand_inventory_amount',
@@ -46,8 +46,8 @@ export const PATTEX_BUYBOX_COLUMNS = [
   'min_available_qty',
   'max_available_qty',
   'stock_status',
-  'no/low_stock_wt_open_pos',
-  'no/low_stock_wt_no_open_pos',
+  'no_low_stock_wt_open_pos',
+  'no_low_stock_wt_no_open_pos',
   'current_owner',
   'current_owner_price',
   'current_owner_moq',
@@ -79,20 +79,21 @@ export const PATTEX_BUYBOX_COLUMNS = [
   'units_shipped_t30',
   'units_shipped_t60',
   'units_shipped_t90',
+  'country',
 ] as const;
 
 export const PATTEX_REVENUE_COLUMNS = [
   'asin',
   'brand',
   'product_sub_category',
-  'vendor_confirmation_%',
+  'vendor_confirmation_pct',
   'po_received_amount',
   'po_received_units',
   'open_pos',
   'receive_fill_rate',
-  'overall_vendor_lead_time_(days)',
-  'aged_90+_days_sellable_inventory',
-  'aged_90+_days_sellable_units',
+  'overall_vendor_lead_time_days',
+  'aged_90_plus_days_sellable_inventory',
+  'aged_90_plus_days_sellable_units',
   'sellable_inventory_amount',
   'available_inventory',
   'unsellable_on_hand_inventory_amount',
@@ -111,12 +112,11 @@ export const PATTEX_REVENUE_COLUMNS = [
   'min_available_qty',
   'max_available_qty',
   'stock_status',
-  'no/low_stock_wt_open_pos',
-  'no/low_stock_wt_no_open_pos',
+  'no_low_stock_wt_open_pos',
+  'no_low_stock_wt_no_open_pos',
   'ads_sales',
   'ads_unit_sold',
   'ads_spend',
-  'organic_sale',
   'product_name',
   'product_category',
   'pack_type',
@@ -150,6 +150,7 @@ export const PATTEX_REVENUE_COLUMNS = [
   'units_shipped_t30',
   'units_shipped_t60',
   'units_shipped_t90',
+  'country',
 ] as const;
 
 export const PATTEX_INVENTORY_COLUMNS = [
@@ -190,8 +191,8 @@ export const PATTEX_INVENTORY_COLUMNS = [
   'max_available_qty',
   'stock_status',
   'instock_rate',
-  'no/low_stock_wt_open_pos',
-  'no/low_stock_wt_no_open_pos',
+  'no_low_stock_wt_open_pos',
+  'no_low_stock_wt_no_open_pos',
   'total_sales',
   'total_units',
   'product_name',
@@ -203,13 +204,13 @@ export const PATTEX_INVENTORY_COLUMNS = [
   'sales_channel',
   'brand',
   'product_sub_category',
-  'vendor_confirmation_%',
+  'vendor_confirmation_pct',
   'po_received_amount',
   'po_received_units',
   'receive_fill_rate',
-  'overall_vendor_lead_time_(days)',
-  'aged_90+_days_sellable_inventory',
-  'aged_90+_days_sellable_units',
+  'overall_vendor_lead_time_days',
+  'aged_90_plus_days_sellable_inventory',
+  'aged_90_plus_days_sellable_units',
   'sellable_inventory_amount',
   'unsellable_on_hand_inventory_amount',
   'unsellable_on_hand_units',
@@ -217,6 +218,7 @@ export const PATTEX_INVENTORY_COLUMNS = [
   'cumulative_instock_days',
   'day_of_month',
   'oos_date',
+  'country',
 ] as const;
 
 export const PATTEX_MARKETING_COLUMNS = [
@@ -257,8 +259,8 @@ export const PATTEX_MARKETING_COLUMNS = [
   'max_available_qty',
   'stock_status',   
   'instock_rate',
-  'no/low_stock_wt_open_pos',
-  'no/low_stock_wt_no_open_pos',
+  'no_low_stock_wt_open_pos',
+  'no_low_stock_wt_no_open_pos',
   'total_sales',
   'total_units',
   'sales_channel',
@@ -268,10 +270,10 @@ export const PATTEX_MARKETING_COLUMNS = [
   'ads_spend',
   'impressions',
   'clicks',
-  'click_thru_rate_(ctr)',
-  'cost_per_click_(cpc)',
-  'total_advertising_cost_of_sales_(acos)',
-  'total_return_on_advertising_spend_(roas)',
+  'click_thru_rate_ctr',
+  'cost_per_click_cpc',
+  'total_advertising_cost_of_sales_acos',
+  'total_return_on_advertising_spend_roas',
   'cvr',
   'campaign_name',
   'campaign_type',
@@ -283,13 +285,13 @@ export const PATTEX_MARKETING_COLUMNS = [
   'sc_ideal_price',
   'vc_ideal_price',
   'product_sub_category',
-  'vendor_confirmation_%',
+  'vendor_confirmation_pct',
   'po_received_amount',
   'po_received_units',
   'receive_fill_rate',
-  'overall_vendor_lead_time_(days)',
-  'aged_90+_days_sellable_inventory',
-  'aged_90+_days_sellable_units',
+  'overall_vendor_lead_time_days',
+  'aged_90_plus_days_sellable_inventory',
+  'aged_90_plus_days_sellable_units',
   'sellable_inventory_amount',
   'unsellable_on_hand_inventory_amount',
   'unsellable_on_hand_units',
@@ -297,6 +299,7 @@ export const PATTEX_MARKETING_COLUMNS = [
   'cumulative_instock_days',
   'day_of_month',
   'oos_date',
+  'country',
 ] as const;
 
 export const SELLER_CENTRAL_ADS_COLUMNS = [
@@ -322,6 +325,7 @@ export const SELLER_CENTRAL_ADS_COLUMNS = [
   'sc_ideal_price',
   'vc_ideal_price',
   'total_sales',
+  'country',
 ] as const;
 
 export const VENDOR_CENTRAL_ADS_COLUMNS = [
@@ -347,6 +351,7 @@ export const VENDOR_CENTRAL_ADS_COLUMNS = [
   'sc_ideal_price',
   'vc_ideal_price',
   'total_sales',
+  'country',
 ] as const;
 
 export const NOON_MINUTES_ADS_COLUMNS = [
@@ -357,6 +362,7 @@ export const NOON_MINUTES_ADS_COLUMNS = [
   'revenue',
   'orders',
   'total_sales',
+  'country',
 ] as const;
 
 export const NOON_MINUTES_INVENTORY_COLUMNS = [
@@ -368,6 +374,7 @@ export const NOON_MINUTES_INVENTORY_COLUMNS = [
   'pack_size',
   'last_30_day_sale_qty',
   'dos',
+  'country',
 ] as const;
 
 export const NOON_MINUTES_SALES_COLUMNS = [
@@ -378,6 +385,7 @@ export const NOON_MINUTES_SALES_COLUMNS = [
   'product_name',
   'category',
   'pack_size',
+  'country',
 ] as const;
 
 export const NOON_CORE_ADS_COLUMNS = [
@@ -395,6 +403,7 @@ export const NOON_CORE_ADS_COLUMNS = [
   'cps',
   'cvr',
   'channel',
+  'country',
 ] as const;
 
 export const NOON_CORE_INVENTORY_COLUMNS = [
@@ -402,8 +411,8 @@ export const NOON_CORE_INVENTORY_COLUMNS = [
   'sku',
   'brand',
   'inventory_type',
-  '_',
-  'express_(fbn)',
+  'unallocated_inventory',
+  'express_fbn',
   'supermall',
   'market',
   'product_name',
@@ -412,6 +421,7 @@ export const NOON_CORE_INVENTORY_COLUMNS = [
   'last_30_day_sale_qty',
   'sell_thru',
   'dos',
+  'country',
 ] as const;
 
 export const NOON_CORE_SALES_COLUMNS = [
@@ -421,6 +431,7 @@ export const NOON_CORE_SALES_COLUMNS = [
   'partner_sku',
   'total_sales',
   'quantity',
+  'country',
 ] as const;
 
 export const META_ADS_UK_COLUMNS = [
