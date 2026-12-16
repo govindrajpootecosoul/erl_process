@@ -58,13 +58,19 @@ export const log = {
     console.log(`${paint('blue', '📝')} ${dim}Log file:${reset} ${paint('white', logFilePath)}`);
   },
 
-  banner(): void {
+  banner(subtitle?: string): void {
+    const title = subtitle
+      ? `   Azure → Mongo ETL (${subtitle})   `
+      : '   Pattex Azure → MongoDB ETL Pipeline   ';
+    const width = Math.max(title.length, 42);
+    const line = '═'.repeat(width);
+    const pad = (s: string) => s + ' '.repeat(Math.max(0, width - s.length));
     console.log('');
-    console.log(paint('cyan', '╔══════════════════════════════════════════╗'));
-    console.log(paint('cyan', '║') + bold + paint('white', '   Pattex Azure → MongoDB ETL Pipeline   ') + reset + paint('cyan', '║'));
-    console.log(paint('cyan', '╚══════════════════════════════════════════╝'));
+    console.log(paint('cyan', `╔${line}╗`));
+    console.log(paint('cyan', '║') + bold + paint('white', pad(title)) + reset + paint('cyan', '║'));
+    console.log(paint('cyan', `╚${line}╝`));
     console.log('');
-    writeToFile(`[${nowStamp()}] Pattex Azure → MongoDB ETL Pipeline`);
+    writeToFile(`[${nowStamp()}] ${title.trim()}`);
   },
 
   start(message: string): void {

@@ -1,17 +1,27 @@
 {
     "name": "pattex-etl",
     "version": "1.0.0",
-    "description": "ETL process from Azure Blob Storage to MongoDB for Pattex",
+    "description": "ETL process from Azure Blob Storage to MongoDB for Pattex / Kinetica / Emami",
     "main": "dist/index.js",
     "scripts": {
         "build": "tsc",
-        "start": "tsc && node dist/index.js",
-        "dev": "ts-node src/index.ts"
+        "start": "tsc && node dist/index.js all",
+        "dev": "ts-node src/index.ts all",
+        "etl:all": "ts-node src/index.ts all",
+        "etl:pattex": "ts-node src/index.ts pattex",
+        "etl:kinetica": "ts-node src/index.ts kinetica",
+        "etl:emami": "ts-node src/index.ts emami",
+        "start:all": "tsc && node dist/index.js all",
+        "start:pattex": "tsc && node dist/index.js pattex",
+        "start:kinetica": "tsc && node dist/index.js kinetica",
+        "start:emami": "tsc && node dist/index.js emami"
     },
     "dependencies": {
         "@azure/storage-blob": "^12.26.0",
         "csv-parse": "^5.6.0",
         "dotenv": "^16.4.7",
+        "hyparquet": "^1.29.2",
+        "hyparquet-compressors": "^1.1.1",
         "mongodb": "^6.12.0"
     },
     "devDependencies": {
