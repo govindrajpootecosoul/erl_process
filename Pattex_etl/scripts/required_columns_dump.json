@@ -822,7 +822,8 @@
       "client_id",
       "country",
       "platform",
-      "pincode"
+      "pincode",
+      "orders"
     ],
     "dateColumns": [
       "purchase_date",

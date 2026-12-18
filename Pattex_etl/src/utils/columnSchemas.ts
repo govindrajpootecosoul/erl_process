@@ -677,6 +677,7 @@ export const OVERALL_ORDERS_DATABASE_COLUMNS = [
   'country',
   'platform',
   'pincode',
+  'orders',
 ] as const;
 
 /** Fixed once from kinetica_dashboard inventory_ae/de/uk.parquet — do not re-derive on each run. */

@@ -5,22 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vedic Luxury — 3D Hero Banners & Product Explorer</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
     }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       background: #090a0f;
       color: #f3f4f6;
       overflow-x: hidden;
     }
     .font-cinzel {
-      font-family: 'Cinzel', serif;
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
     }
     
     /* 3D Carousel Stage */
@@ -97,7 +93,7 @@
       </div>
       <div>
         <h1 class="font-cinzel text-lg font-bold tracking-widest text-amber-100 uppercase flex items-center gap-2">
-          SANATAN VEDA <span class="text-[10px] uppercase font-sans tracking-normal px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">3D Interactive</span>
+          SANATAN VEDA <span class="text-xs uppercase font-sans tracking-normal px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">3D Interactive</span>
         </h1>
         <p class="text-xs text-amber-400/60 font-sans tracking-wide">Authentic • Vedic Energised • Sacred Consecration</p>
       </div>
@@ -171,7 +167,7 @@
 
         <!-- Action Row: Primary CTA + 3D Studio Launcher -->
         <div class="flex flex-wrap items-center gap-4 pt-3">
-          <button id="bannerCtaBtn" class="px-7 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-3">
+          <button id="bannerCtaBtn" onclick="openExploreModal()" class="px-7 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-3">
             <span id="ctaText">Explore Rudraksha</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
@@ -263,7 +259,7 @@
               </div>
               <h4 class="font-cinzel text-xl font-bold text-white mt-3">Original Rudraksha</h4>
               <p class="text-xs text-amber-200/80 mt-1">Keep the Blessings of Shiva Close With Every Rudraksha.</p>
-              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-[11px] text-slate-300">
+              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-xs text-slate-300">
                 Original • Authentic • Energised Through Vedic Rituals
               </div>
             </div>
@@ -282,7 +278,7 @@
               </div>
               <h4 class="font-cinzel text-xl font-bold text-white mt-3">Crystal Bracelets</h4>
               <p class="text-xs text-amber-200/80 mt-1">Energised Natural Crystals That Bring More Positivity.</p>
-              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-[11px] text-slate-300">
+              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-xs text-slate-300">
                 Abhimantrit Through Vedic Rituals • Grade AAA Stones
               </div>
             </div>
@@ -301,7 +297,7 @@
               </div>
               <h4 class="font-cinzel text-xl font-bold text-white mt-3">Spiritual Essentials</h4>
               <p class="text-xs text-amber-200/80 mt-1">Find What Resonates With Your Spiritual Journey.</p>
-              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-[11px] text-slate-300">
+              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-xs text-slate-300">
                 Certified • Thoughtfully Selected • Rooted in Wisdom
               </div>
             </div>
@@ -320,7 +316,7 @@
               </div>
               <h4 class="font-cinzel text-xl font-bold text-white mt-3">Authentic Gemstones</h4>
               <p class="text-xs text-amber-200/80 mt-1">Choose the Stones You Feel Connected To.</p>
-              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-[11px] text-slate-300">
+              <div class="mt-4 p-3 rounded-xl bg-black/40 border border-amber-500/20 text-xs text-slate-300">
                 Lab Tested • 100% Untreated • Astro Planetary Grade
               </div>
             </div>
@@ -353,7 +349,7 @@
         <div class="w-9 h-9 rounded-lg bg-amber-600/20 border border-amber-500/30 flex items-center justify-center text-lg">📿</div>
         <div class="truncate">
           <p class="text-xs font-semibold text-amber-300 truncate">1. Original Rudraksha</p>
-          <p class="text-[11px] text-slate-400 truncate">Shiva's Blessings</p>
+          <p class="text-xs text-slate-400 truncate">Shiva's Blessings</p>
         </div>
       </div>
 
@@ -362,7 +358,7 @@
         <div class="w-9 h-9 rounded-lg bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-lg">🔮</div>
         <div class="truncate">
           <p class="text-xs font-semibold text-slate-300 truncate">2. Crystal Bracelets</p>
-          <p class="text-[11px] text-slate-400 truncate">Natural Positivity</p>
+          <p class="text-xs text-slate-400 truncate">Natural Positivity</p>
         </div>
       </div>
 
@@ -371,7 +367,7 @@
         <div class="w-9 h-9 rounded-lg bg-orange-600/20 border border-orange-500/30 flex items-center justify-center text-lg">🪔</div>
         <div class="truncate">
           <p class="text-xs font-semibold text-slate-300 truncate">3. Spiritual Essentials</p>
-          <p class="text-[11px] text-slate-400 truncate">Sacred Journey</p>
+          <p class="text-xs text-slate-400 truncate">Sacred Journey</p>
         </div>
       </div>
 
@@ -380,7 +376,7 @@
         <div class="w-9 h-9 rounded-lg bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-lg">💎</div>
         <div class="truncate">
           <p class="text-xs font-semibold text-slate-300 truncate">4. Authentic Gemstones</p>
-          <p class="text-[11px] text-slate-400 truncate">Loose Astro Stones</p>
+          <p class="text-xs text-slate-400 truncate">Loose Astro Stones</p>
         </div>
       </div>
 
@@ -422,6 +418,22 @@
     </div>
   </div>
 
+  <!-- Collection Explore Modal (Triggered by Primary CTA) -->
+  <div id="exploreModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0e101c] border border-amber-500/30 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeExploreModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <div>
+        <span id="exploreModalBadge" class="text-xs font-mono uppercase tracking-wider text-amber-400">HERO 01 / 04</span>
+        <h4 id="exploreModalTitle" class="font-cinzel text-xl font-bold text-amber-100 mt-1">Original Rudraksha Collection</h4>
+        <p id="exploreModalDesc" class="text-xs text-slate-300 mt-1"></p>
+      </div>
+      <div id="exploreModalItems" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeExploreModal()" class="px-5 py-2 rounded-lg bg-amber-500 text-black font-semibold text-xs">Return to 3D Studio</button>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT: 3D ENGINE & BANNER CONTROLLER -->
   <script>
     // -------------------------------------------------------------
@@ -447,9 +459,9 @@
         modelType: "rudraksha",
         modelLabel: "5-Mukhi Nepali Rudraksha Bead",
         variants: [
-          { name: "5-Mukhi", code: "5mukhi" },
-          { name: "7-Mukhi (Laxmi)", code: "7mukhi" },
-          { name: "1-Mukhi Round", code: "1mukhi" }
+          { name: "5-Mukhi", code: "5mukhi", label: "5-Mukhi Nepali Rudraksha Bead", benefit: "Peace, clarity & Shiva's protection for daily meditation", mantra: "Om Hreem Namah", origin: "Nepal (X-Ray Certified)" },
+          { name: "7-Mukhi (Laxmi)", code: "7mukhi", label: "7-Mukhi Mahalaxmi Rudraksha", benefit: "Abundance, prosperity & removal of financial obstacles", mantra: "Om Hum Namah", origin: "Nepal (Lab Verified)" },
+          { name: "1-Mukhi Round", code: "1mukhi", label: "1-Mukhi Ek Mukhi Rudraksha", benefit: "Supreme spiritual awakening & deep focus", mantra: "Om Hreem Namah", origin: "Sacred Himalayan Reserve" }
         ]
       },
       {
@@ -471,10 +483,10 @@
         modelType: "bracelet",
         modelLabel: "Amethyst & Rose Quartz Healing Bracelet",
         variants: [
-          { name: "Amethyst", code: "amethyst" },
-          { name: "Rose Quartz", code: "rose" },
-          { name: "Tiger Eye", code: "tigereye" },
-          { name: "Clear Quartz", code: "clear" }
+          { name: "Amethyst", code: "amethyst", label: "Abhimantrit Amethyst Crystal Bracelet", benefit: "Calms the mind, enhances intuition & promotes restful sleep", mantra: "Crown & Third Eye Chakra", origin: "Brazil • AAA Natural" },
+          { name: "Rose Quartz", code: "rose", label: "Energised Rose Quartz Bracelet", benefit: "Attracts unconditional love, emotional harmony & compassion", mantra: "Heart Chakra (Anahata)", origin: "Madagascar • AAA Natural" },
+          { name: "Tiger Eye", code: "tigereye", label: "Vedic Tiger Eye Confidence Bracelet", benefit: "Courage, grounding & protection against negative energy", mantra: "Solar Plexus Chakra", origin: "South Africa • AAA Natural" },
+          { name: "Clear Quartz", code: "clear", label: "Sphatik Clear Quartz Bracelet", benefit: "Master healer that amplifies clarity & Vedic intention", mantra: "All 7 Chakras", origin: "Himalayan Sphatik • AAA" }
         ]
       },
       {
@@ -496,9 +508,9 @@
         modelType: "essentials",
         modelLabel: "Sacred Akhand Diya & Sri Yantra",
         variants: [
-          { name: "Brass Diya", code: "diya" },
-          { name: "Singing Bowl", code: "bowl" },
-          { name: "Sri Yantra", code: "yantra" }
+          { name: "Brass Diya", code: "diya", label: "Sacred Akhand Brass Diya", benefit: "Invites auspicious Agni energy & daily puja serenity", mantra: "Agni Prana Invocation", origin: "Moradabad Artisan Brass" },
+          { name: "Singing Bowl", code: "bowl", label: "Hand-Hammered Kansa Singing Bowl", benefit: "432Hz resonant sound bath for meditation & space clearing", mantra: "Om Nada Brahma", origin: "Himalayan Bell Metal" },
+          { name: "Sri Yantra", code: "yantra", label: "3D Meru Sri Yantra Geometry", benefit: "Sacred geometry for Vastu balance & spiritual focus", mantra: "Sri Suktam Energised", origin: "Panchdhatu Sacred Alloy" }
         ]
       },
       {
@@ -520,10 +532,10 @@
         modelType: "gemstone",
         modelLabel: "Natural Faceted Jyotish Gemstone",
         variants: [
-          { name: "Blue Sapphire", code: "sapphire" },
-          { name: "Emerald (Panna)", code: "emerald" },
-          { name: "Ruby (Manik)", code: "ruby" },
-          { name: "Yellow Sapphire", code: "pukhraj" }
+          { name: "Blue Sapphire", code: "sapphire", label: "Natural Ceylon Blue Sapphire (Neelam)", benefit: "Saturn (Shani) alignment for discipline, focus & breakthroughs", mantra: "Om Sham Shanicharaya Namah", origin: "Sri Lanka • Unheated" },
+          { name: "Emerald (Panna)", code: "emerald", label: "Natural Zambian Emerald (Panna)", benefit: "Mercury (Budh) wisdom, eloquence & sharp intellect", mantra: "Om Bum Budhaya Namah", origin: "Zambia • Untreated" },
+          { name: "Ruby (Manik)", code: "ruby", label: "Natural Burmese Ruby (Manik)", benefit: "Sun (Surya) vitality, leadership & inner radiance", mantra: "Om Suryaya Namah", origin: "Myanmar • Natural" },
+          { name: "Yellow Sapphire", code: "pukhraj", label: "Natural Yellow Sapphire (Pukhraj)", benefit: "Jupiter (Guru) blessings for wisdom, grace & prosperity", mantra: "Om Brim Brihaspataye Namah", origin: "Ceylon • Untreated" }
         ]
       }
     ];
@@ -830,9 +842,115 @@
       }
     }
 
-    // 3D Object 3: Spiritual Essentials (Brass Diya & Sri Yantra)
+    // 3D Object 3: Spiritual Essentials (Brass Diya, Singing Bowl, Meru Sri Yantra)
     function drawSpiritualEssentials(cx, cy) {
-      // Rotating 3D Sri Yantra Mandala Rings on the floor
+      if (currentVariant === "bowl") {
+        // Hand-Hammered Kansa Singing Bowl + Concentric Resonance Waves
+        const bowlRings = [
+          { y: -10, r: 120, color: "#f59e0b", w: 3.5 },
+          { y: 12, r: 114, color: "#d97706", w: 2.5 },
+          { y: 36, r: 98, color: "#b45309", w: 2.5 },
+          { y: 60, r: 74, color: "#92400e", w: 2.5 },
+          { y: 78, r: 46, color: "#78350f", w: 3 }
+        ];
+        bowlRings.forEach(layer => {
+          ctx.strokeStyle = layer.color;
+          ctx.lineWidth = layer.w;
+          ctx.beginPath();
+          for (let i = 0; i <= 32; i++) {
+            const angle = (i / 32) * Math.PI * 2;
+            const proj = project3D(Math.cos(angle) * layer.r, layer.y, Math.sin(angle) * layer.r, cx, cy);
+            if (i === 0) ctx.moveTo(proj.x, proj.y);
+            else ctx.lineTo(proj.x, proj.y);
+          }
+          ctx.stroke();
+        });
+        // Vertical meridian ribs on bowl
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.35)";
+        ctx.lineWidth = 1.2;
+        for (let m = 0; m < 12; m++) {
+          const ang = (m / 12) * Math.PI * 2;
+          ctx.beginPath();
+          bowlRings.forEach((layer, idx) => {
+            const proj = project3D(Math.cos(ang) * layer.r, layer.y, Math.sin(ang) * layer.r, cx, cy);
+            if (idx === 0) ctx.moveTo(proj.x, proj.y);
+            else ctx.lineTo(proj.x, proj.y);
+          });
+          ctx.stroke();
+        }
+        // Wooden striker resting along rim
+        const s1 = project3D(65, -35, -80, cx, cy);
+        const s2 = project3D(135, -5, 45, cx, cy);
+        ctx.strokeStyle = "#9a3412";
+        ctx.lineWidth = 7 * zoomScale;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(s1.x, s1.y);
+        ctx.lineTo(s2.x, s2.y);
+        ctx.stroke();
+        // Expanding harmonic aura rings
+        if (showAura) {
+          for (let w = 0; w < 3; w++) {
+            const phase = (animTime * 0.7 + w * 0.33) % 1;
+            const rWave = 120 + phase * 85;
+            ctx.strokeStyle = `rgba(251, 146, 60, ${(1 - phase) * 0.65})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i <= 32; i++) {
+              const angle = (i / 32) * Math.PI * 2;
+              const proj = project3D(Math.cos(angle) * rWave, -15 - phase * 45, Math.sin(angle) * rWave, cx, cy);
+              if (i === 0) ctx.moveTo(proj.x, proj.y);
+              else ctx.lineTo(proj.x, proj.y);
+            }
+            ctx.stroke();
+          }
+        }
+        return;
+      }
+
+      if (currentVariant === "yantra") {
+        // 3D Meru Sri Yantra Sacred Geometry
+        const tiers = [
+          { y: 75, r: 145, sides: 4, rot: Math.PI / 4 },
+          { y: 45, r: 115, sides: 3, rot: 0 },
+          { y: 20, r: 95, sides: 3, rot: Math.PI },
+          { y: -5, r: 70, sides: 3, rot: 0 },
+          { y: -28, r: 48, sides: 3, rot: Math.PI },
+          { y: -50, r: 28, sides: 3, rot: 0 }
+        ];
+        tiers.forEach((t, idx) => {
+          ctx.strokeStyle = idx % 2 === 0 ? "rgba(245, 158, 11, 0.9)" : "rgba(251, 146, 60, 0.85)";
+          ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= t.sides; i++) {
+            const ang = (i / t.sides) * Math.PI * 2 + t.rot;
+            const proj = project3D(Math.cos(ang) * t.r, t.y, Math.sin(ang) * t.r, cx, cy);
+            if (i === 0) ctx.moveTo(proj.x, proj.y);
+            else ctx.lineTo(proj.x, proj.y);
+          }
+          ctx.fill();
+          ctx.stroke();
+        });
+        // Bindu apex glowing point
+        const bindu = project3D(0, -82, 0, cx, cy);
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(bindu.x, bindu.y, 6 * zoomScale, 0, Math.PI * 2);
+        ctx.fill();
+        if (showAura) {
+          const bGrad = ctx.createRadialGradient(bindu.x, bindu.y, 2, bindu.x, bindu.y, 70 * zoomScale);
+          bGrad.addColorStop(0, "rgba(254, 240, 138, 0.65)");
+          bGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(bindu.x, bindu.y, 70 * zoomScale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        return;
+      }
+
+      // Default: Akhand Brass Diya with Sri Yantra Mandala Rings
       const ringSteps = 32;
       const baseRadii = [60, 110, 160];
       
@@ -1099,6 +1217,10 @@
     function changeVariant(code) {
       currentVariant = code;
       const banner = heroBanners[currentBannerIndex];
+      const activeVar = banner.variants.find(v => v.code === code);
+      if (activeVar && activeVar.label) {
+        document.getElementById("canvasObjectLabel").textContent = activeVar.label;
+      }
       banner.variants.forEach(v => {
         const btn = document.getElementById(`var-btn-${v.code}`);
         if (btn) {
@@ -1130,6 +1252,7 @@
         carousel.classList.add("hidden");
         carousel.classList.remove("flex");
         modeBtnText.textContent = "3D Carousel View";
+        requestAnimationFrame(resizeCanvas);
       }
     }
 
@@ -1221,6 +1344,31 @@
     }
     function closeInspectModal() {
       document.getElementById("consecrationModal").classList.add("hidden");
+    }
+    function openExploreModal() {
+      const banner = heroBanners[currentBannerIndex];
+      document.getElementById("exploreModalBadge").textContent = banner.heroBadge;
+      document.getElementById("exploreModalTitle").textContent = banner.seriesTitle;
+      document.getElementById("exploreModalDesc").textContent = banner.subtext;
+      document.getElementById("exploreModalItems").innerHTML = banner.variants.map(v => `
+        <div class="p-4 rounded-xl bg-[#131626] border border-amber-500/25 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="font-cinzel text-sm font-bold text-amber-200">${v.name}</h5>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${v.origin}</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-2">${v.benefit}</p>
+            <p class="text-xs text-amber-400/80 mt-2 font-mono">Energisation: ${v.mantra}</p>
+          </div>
+          <button onclick="changeVariant('${v.code}'); closeExploreModal();" class="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 text-xs font-semibold transition">
+            Inspect ${v.name} in 3D →
+          </button>
+        </div>
+      `).join("");
+      document.getElementById("exploreModal").classList.remove("hidden");
+    }
+    function closeExploreModal() {
+      document.getElementById("exploreModal").classList.add("hidden");
     }
 
     // Initialize
